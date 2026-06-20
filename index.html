@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miado Feliz - Portal de Adoção de Gatos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--bg-principal: #f5f0f9; /* Lilás bem clarinho */
+--bg-card: #ffffff;
+--texto-principal: #3a2a45; /* Roxo escuro para boa leitura */
+--texto-secundario: #685575;
+--cor-acentuada: #8e44ad; /* Roxo vibrante */
+--cor-links: #9b59b6; /* Lilás */
+--sombra: 0 4px 8px rgba(142, 68, 173, 0.1);
+}
+
+.tema-escuro {
+--bg-principal: #161219; /* Roxo quase preto */
+--bg-card: #251f2b; /* Roxo escuro texturizado */
+--texto-principal: #f3eff7;
+--texto-secundario: #bdaec6;
+--cor-acentuada: #bb86fc; /* Lilás neon */
+--cor-links: #d7bde2;
+--sombra: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Quicksand', 'Segoe UI', sans-serif; /* Aplicando a fonte fofa */
+background-color: var(--bg-principal);
+color: var(--texto-principal);
+line-height: 1.6;
+transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.saudacao-container {
+background-color: var(--cor-acentuada);
+color: white;
+text-align: center;
+padding: 8px;
+font-weight: bold;
+}
+
+header {
+background-color: var(--bg-card);
+padding: 20px;
+box-shadow: var(--sombra);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 15px;
+}
+
+@media (min-width: 768px) {
+header {
+flex-direction: row;
+justify-content: space-between;
+}
+}
+
+.logo-area {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.logo-gato {
+font-size: 2rem;
+}
+
+nav ul {
+display: flex;
+list-style: none;
+gap: 20px;
+}
+
+nav a {
+color: var(--texto-principal);
+text-decoration: none;
+font-weight: bold;
+transition: color 0.2s;
+}
+
+nav a:hover {
+color: var(--cor-acentuada);
+}
+
+#btn-tema {
+background-color: var(--cor-acentuada);
+color: white;
+border: none;
+padding: 8px 16px;
+border-radius: 20px;
+cursor: pointer;
+font-weight: bold;
+font-family: 'Quicksand', sans-serif;
+transition: transform 0.2s;
+}
+
+#btn-tema:hover {
+transform: scale(1.05);
+}
+
+main {
+max-width: 1100px;
+margin: 30px auto;
+padding: 0 20px;
+display: flex;
+flex-direction: column;
+gap: 40px;
+}
+
+.hero {
+background-color: var(--bg-card);
+padding: 30px;
+border-radius: 12px;
+box-shadow: var(--sombra);
+text-align: center;
+border-left: 5px solid var(--cor-acentuada);
+}
+
+.hero h1 {
+color: var(--cor-acentuada);
+margin-bottom: 15px;
+}
+
+.gatos-container {
+display: flex;
+flex-wrap: wrap;
+gap: 20px;
+justify-content: center;
+}
+
+.card-gato {
+background-color: var(--bg-card);
+padding: 15px;
+border-radius: 12px;
+box-shadow: var(--sombra);
+flex: 1 1 280px;
+max-width: 320px;
+text-align: center;
+transition: transform 0.2s;
+}
+
+.card-gato:hover {
+transform: translateY(-5px);
+}
+
+.foto-gato {
+width: 100%;
+height: 200px;
+object-fit: cover;
+border-radius: 8px;
+margin-bottom: 15px;
+}
+
+.card-gato h3 {
+margin-bottom: 5px;
+color: var(--cor-acentuada);
+}
+
+.card-gato p {
+font-size: 0.95rem;
+color: var(--texto-secundario);
+margin-bottom: 15px;
+}
+
+.btn-adotar {
+display: inline-block;
+background-color: var(--cor-acentuada);
+color: white;
+padding: 10px 20px;
+border-radius: 6px;
+text-decoration: none;
+font-weight: bold;
+width: 100%;
+transition: opacity 0.2s;
+}
+
+.btn-adotar:hover {
+opacity: 0.9;
+}
+
+.seccao-formulario {
+background-color: var(--bg-card);
+padding: 30px;
+border-radius: 12px;
+box-shadow: var(--sombra);
+max-width: 600px;
+margin: 0 auto;
+width: 100%;
+}
+
+.seccao-formulario h2 {
+text-align: center;
+color: var(--cor-acentuada);
+margin-bottom: 20px;
+}
+
+form {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+label {
+font-weight: bold;
+color: var(--texto-principal);
+}
+
+input, select {
+padding: 12px;
+border: 1px solid var(--texto-secundario);
+border-radius: 6px;
+font-size: 1rem;
+background-color: var(--bg-principal);
+color: var(--texto-principal);
+outline: none;
+font-family: 'Quicksand', sans-serif;
+}
+
+input:focus, select:focus {
+border-color: var(--cor-acentuada);
+box-shadow: 0 0 5px rgba(142, 68, 173, 0.3);
+}
+
+form button {
+padding: 12px;
+background-color: var(--cor-acentuada);
+color: white;
+border: none;
+border-radius: 6px;
+font-size: 1rem;
+font-weight: bold;
+cursor: pointer;
+margin-top: 10px;
+font-family: 'Quicksand', sans-serif;
+}
+
+form button:hover {
+opacity: 0.9;
+}
+
+#mensagem-sucesso {
+margin-top: 15px;
+text-align: center;
+font-weight: bold;
+color: #27ae60;
+}
+
+footer {
+background-color: var(--bg-card);
+text-align: center;
+padding: 20px;
+margin-top: 50px;
+box-shadow: var(--sombra);
+color: var(--texto-secundario);
+}
+</style>
+</head>
+<body>
+
+<section class="saudacao-container" id="barra-saudacao">
+Carregando...
+</section>
+
+<header>
+<span class="logo-area">
+<span class="logo-gato">🐱</span>
+<h2>Miado Feliz</h2>
+</span>
+<nav>
+<ul>
+<li><a href="#inicio">Início</a></li>
+<li><a href="#adote">Adote</a></li>
+<li><a href="#formulario">Interesse</a></li>
+</ul>
+</nav>
+<button id="btn-tema">Mudar Tema</button>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+<h1>Encontre seu novo melhor amigo</h1>
+<p>Adotar um gato de abrigo salva vidas e enche sua casa de alegria. Todos os nossos felinos são castrados, vacinados e estão prontos para receber muito carinho. Escolha a adoção consciente!</p>
+</section>
+
+<section id="adote">
+<h2 style="text-align: center; margin-bottom: 30px; color: var(--cor-acentuada);">Gatinhos esperando por um lar</h2>
+
+<section class="gatos-container">
+
+<article class="card-gato">
+<img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&auto=format&fit=crop&q=60" alt="Gato Mingau" class="foto-gato">
+<h3>Mingau</h3>
+<p>Idade: 6 meses<br>Perfil: Muito brincalhão, se dá bem com outros gatinhos e adora sachê.</p>
+<a href="#formulario" class="btn-adotar" onclick="selecionarGato('Mingau')">Quero Adotar</a>
+</article>
+
+<article class="card-gato">
+<img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=500&auto=format&fit=crop&q=60" alt="Gata Luna" class="foto-gato">
+<h3>Luna</h3>
+<p>Idade: 1 ano<br>Perfil: Calma, carinhosa, ama dormir no colo e receber cafuné.</p>
+<a href="#formulario" class="btn-adotar" onclick="selecionarGato('Luna')">Quero Adotar</a>
+</article>
+
+<article class="card-gato">
+<img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=500&auto=format&fit=crop&q=60" alt="Gato Simba" class="foto-gato">
+<h3>Simba</h3>
+<p>Idade: 2 anos<br>Perfil: Independente, curioso, ótimo para quem passa o dia fora.</p>
+<a href="#formulario" class="btn-adotar" onclick="selecionarGato('Simba')">Quero Adotar</a>
+</article>
+
+<article class="card-gato">
+<img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=500&auto=format&fit=crop&q=60" alt="Gato Amora" class="foto-gato">
+<h3>Amora</h3>
+<p>Idade: 3 meses<br>Perfil: Uma bebê cheia de energia que ama brinquedos com guizo e correr pela casa.</p>
+<a href="#formulario" class="btn-adotar" onclick="selecionarGato('Amora')">Quero Adotar</a>
+</article>
+
+<article class="card-gato">
+<img src="https://images.unsplash.com/photo-1548247416-ec66f4900b2e?w=500&auto=format&fit=crop&q=60" alt="Gato Floquinho" class="foto-gato">
+<h3>Floquinho</h3>
+<p>Idade: 1 ano e meio<br>Perfil: Branquinho e muito dócil, adora uma janelinha com tela para tomar sol.</p>
+<a href="#formulario" class="btn-adotar" onclick="selecionarGato('Floquinho')">Quero Adotar</a>
+</article>
+
+<article class="card-gato">
+<img src="https://images.unsplash.com/photo-1561948955-570b270e7c36?w=500&auto=format&fit=crop&q=60" alt="Gato Oliver" class="foto-gato">
+<h3>Oliver</h3>
+<p>Idade: 3 anos<br>Perfil: Companheiro ideal para home office, gosta de deitar pertinho do teclado.</p>
+<a href="#formulario" class="btn-adotar" onclick="selecionarGato('Oliver')">Quero Adotar</a>
+</article>
+
+</section>
+</section>
+
+<section class="seccao-formulario" id="formulario">
+<h2>Formulário de Interesse</h2>
+
+<form id="form-adocao">
+<label for="nome">Seu Nome:</label>
+<input type="text" id="nome" required placeholder="Digite seu nome completo">
+
+<label for="gato-escolhido">Gatinho de Interesse:</label>
+<select id="gato-escolhido" required>
+<option value="">Selecione um gatinho...</option>
+<option value="Mingau">Mingau</option>
+<option value="Luna">Luna</option>
+<option value="Simba">Simba</option>
+<option value="Amora">Amora</option>
+<option value="Floquinho">Floquinho</option>
+<option value="Oliver">Oliver</option>
+</select>
+
+<label for="contato">Telefone de Contato:</label>
+<input type="tel" id="contato" required placeholder="(00) 00000-0000">
+
+<button type="submit">Enviar Pedido de Adoção</button>
+</form>
+
+<p id="mensagem-sucesso"></p>
+</section>
+
+</main>
+
+<footer>
+<p>&copy; 2026 Miado Feliz - Victória C. Z. V. R. Tavares - Curso de Fundamentos Web na Prática
+</p>
+</footer>
+
+<script>
+const barraSaudacao = document.getElementById('barra-saudacao');
+const agora = new Date();
+const hora = agora.getHours();
+let textoSaudacao = "";
+
+if (hora >= 5 && hora < 12) {
+textoSaudacao = "🌅 Bom dia! Que tal mudar a vida de um gatinho hoje?";
+} else if (hora >= 12 && hora < 18) {
+textoSaudacao = "☀️ Boa tarde! Venha conhecer nossos gatinhos para adoção.";
+} else {
+textoSaudacao = "🌙 Boa noite! Adotar traz mais amor e companhia para o seu lar.";
+}
+barraSaudacao.textContent = textoSaudacao;
+
+const btnTema = document.getElementById('btn-tema');
+btnTema.addEventListener('click', () => {
+document.body.classList.toggle('tema-escuro');
+});
+
+const formAdocao = document.getElementById('form-adocao');
+const mensagemSucesso = document.getElementById('mensagem-sucesso');
+
+formAdocao.addEventListener('submit', (evento) => {
+evento.preventDefault();
+
+const nomeUsuario = document.getElementById('nome').value;
+const gatoSelecionado = document.getElementById('gato-escolhido').value;
+
+mensagemSucesso.textContent = `🎉 Obrigado, ${nomeUsuario}! Seu interesse em adotar o(a) ${gatoSelecionado} foi registrado. Entraremos em contato!`;
+
+formAdocao.reset();
+});
+
+function selecionarGato(nomeGato) {
+document.getElementById('gato-escolhido').value = nomeGato;
+}
+</script>
+</body>
+</html>
+
+
+
